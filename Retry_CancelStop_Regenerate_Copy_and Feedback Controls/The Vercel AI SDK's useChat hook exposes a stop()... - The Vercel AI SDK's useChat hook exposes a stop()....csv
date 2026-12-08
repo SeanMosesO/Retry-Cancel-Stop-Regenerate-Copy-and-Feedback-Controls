@@ -1,0 +1,6 @@
+Control,SDK / Browser Mechanism,Conditional Visibility,Keyboard & Accessibility
+Retry,Calls reload() from useChat when error is non-null.,"Rendered exclusively inside the role=""alert"" error banner after a failed request.","Native <button type=""button""> with focus-visible ring."
+Cancel / Stop,Calls stop() from useChat while status is 'submitted' or 'streaming'.,Replaces the Send button during active streaming.,"Native <button type=""button""> reachable via Tab, activated via Enter/Space."
+Regenerate,Calls reload() from useChat without re-submitting input state.,Rendered only when messageType === 'assistant' and isLastAssistantMessage is true.,"Native <button type=""button"">, disabled during active streams."
+Copy,"Async navigator.clipboard.writeText(content) inside try/catch with graceful fallback text (""Copy failed"").",Rendered on both messageType === 'user' and messageType === 'assistant' bubbles.,"Native <button type=""button""> with descriptive aria-label."
+Feedback,Updates local feedbackMap state ('up' | 'down' | null).,Rendered strictly inside the messageType === 'assistant' conditional block.,"Native <button type=""button""> elements using aria-pressed to announce toggle state to screen readers."
